@@ -1,13 +1,13 @@
-package Unidad2.Ejercicio1;
+package Unidad2.Ejercicio0;
 
 import java.util.Random;
 
-public class H2 extends Thread {
+public class H1 extends Thread {
     Random random = new Random();
 
     BufferLetra metodo;
 
-    public H2(BufferLetra bufferLetra) {
+    public H1(BufferLetra bufferLetra) {
         this.metodo = bufferLetra;
     }
 
@@ -15,10 +15,8 @@ public class H2 extends Thread {
     public void run() {
 
         for (int i = 0; i < 5; i++) {
-            System.out.println("H2: " + metodo.cogerLetra());
-
-
+            char letra = (char) (random.nextInt(26) + 'A');
+            metodo.dejarLetra(letra);
         }
-
     }
 }

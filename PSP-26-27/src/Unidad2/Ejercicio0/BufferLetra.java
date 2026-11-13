@@ -1,4 +1,4 @@
-package Unidad2.Ejercicio1;
+package Unidad2.Ejercicio0;
 
 public class BufferLetra {
     char letra;
