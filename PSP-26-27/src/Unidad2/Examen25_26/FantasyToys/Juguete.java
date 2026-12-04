@@ -11,7 +11,7 @@ public class Juguete {
 
     public Juguete(int operario) {
         this.tipo = TipoJuguete.values()[ThreadLocalRandom.current().nextInt((TipoJuguete.values().length))];
-        this.peso = ThreadLocalRandom.current().nextInt(150, 401);;
+        this.peso = ThreadLocalRandom.current().nextInt(150, 401);
         this.operario = operario;
 
     }
