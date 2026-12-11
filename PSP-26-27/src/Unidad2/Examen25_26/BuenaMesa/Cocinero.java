@@ -6,6 +6,7 @@ public class Cocinero extends Thread {
     private final int totalAProducir;
     private final int tiempoMs;
     private final BarraPase barraPase;
+    private int platosPreparados = 0;
 
     public Cocinero(int id, int totalAProducir, int tiempoMs, BarraPase barraPase) {
         this.id = id;
@@ -21,13 +22,22 @@ public class Cocinero extends Thread {
                 Thread.sleep(tiempoMs);
                 Plato plato = new Plato(this.id, this.tiempoMs / 1000.0);
                 barraPase.colocarPlato(plato);
-                System.out.println("Productor " + id + " añade " + plato);
+                platosPreparados++;
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         } finally {
             barraPase.productorTerminado(); // Siempre avisar al acabar
         }
+    }
+
+
+    public long getIdCocinero() {
+        return id;
+    }
+
+    public int getPlatosPreparados() {
+        return platosPreparados;
     }
 }
 

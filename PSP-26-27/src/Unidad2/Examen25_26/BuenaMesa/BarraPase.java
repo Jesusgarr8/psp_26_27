@@ -9,6 +9,11 @@ public class BarraPase {
     private int productoresActivos;
     private boolean produccionTerminada = false;
 
+    private int totalPlatosProducidos = 0;
+    private int totalPlatosServidos = 0;
+    private int totalTandas = 0;
+    private final int[] conteoPorTipo = new int[TipoPlato.values().length];
+
     public BarraPase(int capacidadMax, int numProductores) {
         this.capacidadMax = capacidadMax;
         this.productoresActivos = numProductores;
@@ -20,12 +25,14 @@ public class BarraPase {
             wait(); // Lleno: esperar hueco
         }
         platos.add(item);
+        totalPlatosProducidos++;
+        conteoPorTipo[item.getTipo().ordinal()]++;
         System.out.println("[Barra] Añadido " + item + " | Platos en barra: " + platos.size() + "/" + capacidadMax);
         notifyAll(); // Avisar a consumidores
     }
 
     // Llamado por Consumidores (devuelve null cuando ya no queda nada que procesar)
-    public synchronized List<Plato> sacarTanda(int tamanoTanda) throws InterruptedException {
+    public synchronized List<Plato> sacarTanda(int idCamarero, int tamanoTanda) throws InterruptedException {
         while (platos.size() < tamanoTanda && !produccionTerminada) {
             wait(); // No hay suficientes y siguen produciendo: esperar
         }
@@ -37,6 +44,9 @@ public class BarraPase {
         for (int i = 0; i < cantidad; i++) {
             tanda.add(platos.remove(0));
         }
+        totalPlatosServidos += tanda.size();
+        totalTandas++;
+        System.out.println("Camarero " + idCamarero + " recoge Tanda #" + totalTandas + ": " + tanda);
         notifyAll(); // Avisar a productores de que hay hueco
         return tanda;
     }
@@ -49,4 +59,10 @@ public class BarraPase {
             notifyAll(); // CLAVE: despierta a consumidores dormidos para que salgan
         }
     }
+
+
+    public int getTotalPlatosProducidos() { return totalPlatosProducidos; }
+    public int getTotalPlatosServidos() { return totalPlatosServidos; }
+    public int getTotalTandas() { return totalTandas; }
+    public int getConteoTipo(TipoPlato tipo) { return conteoPorTipo[tipo.ordinal()]; }
 }

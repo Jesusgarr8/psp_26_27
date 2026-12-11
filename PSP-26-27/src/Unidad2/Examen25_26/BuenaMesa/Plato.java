@@ -19,6 +19,7 @@ public class Plato {
         this.id = contadorId.getAndIncrement();
     }
 
+    public TipoPlato getTipo() { return tipo; }
     //to string
     @Override
     public String toString() {

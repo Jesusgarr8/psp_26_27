@@ -15,7 +15,10 @@ public class Restaurante {
         Camarero camarero3 = new Camarero(3, barraPase);
 
 
-        System.out.println("Los 4 hilos creados ");
+        System.out.println("Los 7 hilos creados ");
+
+        long inicio = System.currentTimeMillis();
+
         cocinero1.start();
         cocinero2.start();
         cocinero3.start();
@@ -35,7 +38,23 @@ public class Restaurante {
         camarero3.join();
 
 
-        System.out.println("Todos los hilos han terminado");
+        long duracionMs = System.currentTimeMillis() - inicio;
+
+        System.out.println("\n========= RESUMEN FINAL =========");
+        for (Cocinero c : new Cocinero[]{cocinero1, cocinero2, cocinero3, cocinero4}) {
+            System.out.println("Cocinero " + c.getIdCocinero() + ": " + c.getPlatosPreparados() + " platos");
+        }
+        for (Camarero cam : new Camarero[]{camarero1, camarero2, camarero3}) {
+            System.out.println("Camarero " + cam.getIdCamarero() + ": " + cam.getTandasServidas()
+                    + " tandas (" + cam.getPlatosServidos() + " platos)");
+        }
+        for (TipoPlato tipo : TipoPlato.values()) {
+            System.out.println("Tipo " + tipo + ": " + barraPase.getConteoTipo(tipo) + " platos");
+        }
+        System.out.println("Total cocinados: " + barraPase.getTotalPlatosProducidos()
+                + " | Total servidos: " + barraPase.getTotalPlatosServidos()
+                + " (" + barraPase.getTotalTandas() + " tandas)");
+        System.out.printf("Duración total: %.2f s (%d ms)%n", duracionMs / 1000.0, duracionMs);
     }
 }
 

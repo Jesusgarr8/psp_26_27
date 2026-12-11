@@ -6,8 +6,10 @@ import java.util.concurrent.atomic.AtomicInteger;
 // --- CONSUMIDOR ---
 public class Camarero extends Thread {
     private final int id;
-    private static final AtomicInteger idTanda = new AtomicInteger(1);
+ //   private static final AtomicInteger idTanda = new AtomicInteger(1);
     private final BarraPase barraPase;
+    private int tandasServidas = 0;
+    private int platosServidos = 0;
 
     public Camarero(int id, BarraPase barraPase) {
         this.id = id;
@@ -18,14 +20,28 @@ public class Camarero extends Thread {
     public void run() {
         try {
             while (true) {
-                List<Plato> tanda = barraPase.sacarTanda(4);
+                List<Plato> tanda = barraPase.sacarTanda(id, 4);
                 if (tanda == null) break; // Fin limpio
-                System.out.println("Camarero " + id + " recoge " + tanda +" ID: " + idTanda.getAndIncrement());
+                tandasServidas++;
+                platosServidos += tanda.size();
                 Thread.sleep(5000);
             }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
+    }
+
+
+    public int getIdCamarero() {
+        return id;
+    }
+
+    public int getTandasServidas() {
+        return tandasServidas;
+    }
+
+    public int getPlatosServidos() {
+        return platosServidos;
     }
 }
 
